@@ -10,3 +10,7 @@
 *.local
 .vscode/
 .DS_Store
+
+# Downloaded third-party reference repositories
+references/*
+!references/README.md
