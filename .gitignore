@@ -1,0 +1,12 @@
+.pio/
+.platformio/
+.vscode/
+*.bin
+*.elf
+.DS_Store
+
+# Local credentials and OS/editor files
+.env
+*.local
+.vscode/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "ShoubanBaby",
+  "version": "0.2.0",
+  "description": "ESP32-S3 婴儿陪伴摄像头原型",
+  "framework": "Arduino",
+  "platform": "espressif32",
+  "board": "esp32-s3-devkitc-1",
+  "features": [
+    "OLED 状态显示",
+    "SHT31 温湿度",
+    "WS2812 状态灯",
+    "SoftAP 网页状态页",
+    "状态与健康检查 API",
+    "SHT31 断线自动重试",
+    "ESP32 内部任务看门狗"
+  ],
+  "status": "firmware baseline compiled, bring-up diagnostics added",
+  "hardware_validation": "pending actual ESP32-S3-CAM board"
+}
