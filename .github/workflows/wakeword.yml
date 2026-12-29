@@ -1,0 +1,34 @@
+name: Build wake-word module
+
+on:
+  push:
+    paths:
+      - 'projects/wakeword_idf/**'
+      - 'projects/main_controller/models/**'
+      - '.github/workflows/wakeword.yml'
+  pull_request:
+    paths:
+      - 'projects/wakeword_idf/**'
+      - 'projects/main_controller/models/**'
+      - '.github/workflows/wakeword.yml'
+
+jobs:
+  validate-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python tools_validate_ai_model.py
+
+  build-idf:
+    runs-on: ubuntu-latest
+    container: espressif/idf:release-v5.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ESP-IDF wake-word project
+        working-directory: projects/wakeword_idf
+        run: |
+          idf.py set-target esp32s3
+          idf.py build
