@@ -1,0 +1,13 @@
+transport:
+  type: usb_serial
+  device: /dev/ttyUSB0
+  baudrate: 115200
+models:
+  wake_word: models/wake_word.tflite
+  cry_classifier: models/cry_classifier.tflite
+  speech_to_text: models/stt-small
+  language_model: models/chat-small.gguf
+policy:
+  allow_motion_commands: true
+  max_command_age_ms: 500
+  require_explicit_confirmation_for_motion: true
